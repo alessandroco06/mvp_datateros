@@ -32,7 +32,10 @@ class Settings(BaseSettings):
         url = self.database_url.strip()
         if url.startswith("postgres://"):
             url = "postgresql://" + url[len("postgres://") :]
-        if url.startswith("postgresql://") and "sslmode=" not in url and "localhost" not in url and "127.0.0.1" not in url:
+        # Force psycopg2 driver (SQLAlchemy 2.1 defaults postgresql:// to psycopg v3)
+        if url.startswith("postgresql://"):
+            url = "postgresql+psycopg2://" + url[len("postgresql://") :]
+        if url.startswith("postgresql+psycopg2://") and "sslmode=" not in url and "localhost" not in url and "127.0.0.1" not in url:
             sep = "&" if "?" in url else "?"
             url = f"{url}{sep}sslmode=require"
         return url
