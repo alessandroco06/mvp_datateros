@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #09090B;
+  color: #F4F4F5;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+
+.card-spotify {
+  background-color: #18181B;
+  border: 1px solid rgba(168, 85, 247, 0.22);
+  border-radius: 0.75rem;
+}
+
+.card-spotify-elevated {
+  background-color: #1E1B2E;
+  border: 1px solid rgba(192, 132, 252, 0.30);
+  border-radius: 0.75rem;
+}

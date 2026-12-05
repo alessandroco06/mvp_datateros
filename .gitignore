@@ -2,6 +2,14 @@
 modelos/
 *.joblib
 *.npy
+__pycache__/
 __psycache__/
+*.pyc
+.pytest_cache/
 .venv
 .env
+backend/.env
+*.db
+frontend/node_modules/
+frontend/.next/
+key_supabase.txt

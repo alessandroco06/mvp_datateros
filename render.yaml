@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: cred-datateros-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DATA_MODE
+        value: synthetic
+      - key: MODEL_MODE
+        value: baseline_mvp
+      - key: ALLOWED_ORIGINS
+        sync: false

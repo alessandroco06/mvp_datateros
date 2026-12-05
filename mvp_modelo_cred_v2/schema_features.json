@@ -1,0 +1,473 @@
+{
+  "model_name": "cred_mvp_baseline_v1",
+  "target": {
+    "name": "TARGET",
+    "meaning": "1 = el cliente desembolsa un crédito en el mes siguiente en el sistema financiero; 0 = no desembolsa"
+  },
+  "metadata_columns": [
+    "ID_REGISTRO",
+    "FECHA"
+  ],
+  "base_features_count": 47,
+  "numeric_features": [
+    {
+      "name": "MESES_PENDIENTES_MAX",
+      "description": "Máximo número de meses pendientes por pagar entre los créditos vigentes del cliente.",
+      "min_sample": 1.0,
+      "median_sample": 13.0,
+      "max_sample": 70.0
+    },
+    {
+      "name": "AVANCE_MONTO_MAX",
+      "description": "Máximo % de avance (amortización) del monto de los créditos vigentes. Tiene valores negativos a revisar.",
+      "min_sample": 0.0,
+      "median_sample": 36.519999999999996,
+      "max_sample": 95.95
+    },
+    {
+      "name": "NRO_CUO_PAG_MIN",
+      "description": "Mínimo número de cuotas pagadas entre los créditos vigentes.",
+      "min_sample": 0.0,
+      "median_sample": 9.0,
+      "max_sample": 79.0
+    },
+    {
+      "name": "MESES_VIG_CREORI_MIN",
+      "description": "Mínimo de meses de vigencia del crédito original.",
+      "min_sample": 3.0,
+      "median_sample": 9.806451612903224,
+      "max_sample": 85.2258064516129
+    },
+    {
+      "name": "AVANCE_CUO_TOT",
+      "description": "% de avance total en cuotas pagadas respecto al total de cuotas.",
+      "min_sample": 0.0,
+      "median_sample": 41.67,
+      "max_sample": 97.22
+    },
+    {
+      "name": "ANTIGUEDAD_PRIMER_DESEM_ENT",
+      "description": "Meses transcurridos desde el primer desembolso del cliente en la entidad.",
+      "min_sample": 3.0,
+      "median_sample": 36.7258064516129,
+      "max_sample": 140.677419354839
+    },
+    {
+      "name": "NRO_MESES_ACTIVO_ENT_ULT60M",
+      "description": "Número de meses con crédito activo en la entidad en los últimos 60 meses.",
+      "min_sample": 4.0,
+      "median_sample": 28.0,
+      "max_sample": 60.0
+    },
+    {
+      "name": "ANTIGUEDAD_SF",
+      "description": "Antigüedad del cliente en el sistema financiero, en meses.",
+      "min_sample": 11.0,
+      "median_sample": 141.5,
+      "max_sample": 229.0
+    },
+    {
+      "name": "MONTO_DESEMBOLSADO_ENT",
+      "description": "Monto total desembolsado al cliente en la entidad (S/).",
+      "min_sample": 1000.0,
+      "median_sample": 28550.0,
+      "max_sample": 423000.0
+    },
+    {
+      "name": "TASA_MIN_ENT",
+      "description": "Tasa de interés mínima de los créditos del cliente en la entidad.",
+      "min_sample": 10.5,
+      "median_sample": 25.450000000000003,
+      "max_sample": 57.0
+    },
+    {
+      "name": "PLAZO_PROM_MESES_ENT",
+      "description": "Plazo promedio en meses de los créditos del cliente en la entidad.",
+      "min_sample": 6.13333333333333,
+      "median_sample": 19.76944444444445,
+      "max_sample": 73.8
+    },
+    {
+      "name": "TASA_MAX_ENT",
+      "description": "Tasa de interés máxima de los créditos del cliente en la entidad.",
+      "min_sample": 10.5,
+      "median_sample": 37.0,
+      "max_sample": 68.0
+    },
+    {
+      "name": "SALDO_STDDEV_ENT_ULT6M",
+      "description": "Desviación estándar del saldo del cliente en la entidad en los últimos 6 meses.",
+      "min_sample": 123.311352153806,
+      "median_sample": 1001.3383911373901,
+      "max_sample": 32677.6188681632
+    },
+    {
+      "name": "SALDO_STDDEV_ENT_ULT12M",
+      "description": "Desviación estándar del saldo en la entidad en los últimos 12 meses.",
+      "min_sample": 123.311352153806,
+      "median_sample": 1761.9721831136949,
+      "max_sample": 38307.2014692273
+    },
+    {
+      "name": "SALDO_STDDEV_ENT_ULT24M",
+      "description": "Desviación estándar del saldo en la entidad en los últimos 24 meses.",
+      "min_sample": 123.311352153806,
+      "median_sample": 2414.05316830176,
+      "max_sample": 28133.9541674127
+    },
+    {
+      "name": "SALDO_STDDEV_ENT_ULT60M",
+      "description": "Desviación estándar del saldo en la entidad en los últimos 60 meses.",
+      "min_sample": 123.311352153806,
+      "median_sample": 3095.903547951925,
+      "max_sample": 31573.2685974854
+    },
+    {
+      "name": "SALDO_COEF_VAR_ENT_ULT6M",
+      "description": "Coeficiente de variación del saldo en la entidad en los últimos 6 meses.",
+      "min_sample": 0.005539284051224,
+      "median_sample": 0.125218734256447,
+      "max_sample": 0.80526183373501
+    },
+    {
+      "name": "SALDO_COEF_VAR_ENT_ULT12M",
+      "description": "Coeficiente de variación del saldo en la entidad en los últimos 12 meses.",
+      "min_sample": 0.005539284051224,
+      "median_sample": 0.2045061033615175,
+      "max_sample": 1.05805001633966
+    },
+    {
+      "name": "SALDO_COEF_VAR_ENT_ULT24M",
+      "description": "Coeficiente de variación del saldo en la entidad en los últimos 24 meses.",
+      "min_sample": 0.005539284051224,
+      "median_sample": 0.299538818665501,
+      "max_sample": 1.15484930425944
+    },
+    {
+      "name": "SALDO_COEF_VAR_ENT_ULTTOTAL",
+      "description": "Coeficiente de variación del saldo en la entidad en toda la historia del cliente.",
+      "min_sample": 0.0079063424561836,
+      "median_sample": 0.47311034485263903,
+      "max_sample": 1.35949606902492
+    },
+    {
+      "name": "TICKET_PROMEDIO_DESEM_ENT_ULTTOTAL",
+      "description": "Monto promedio por desembolso del cliente en la entidad (S/), en toda su historia.",
+      "min_sample": 684.908333333333,
+      "median_sample": 9500.0,
+      "max_sample": 127000.0
+    },
+    {
+      "name": "NRO_DESEMBOLSOS_ENT_ULT60M",
+      "description": "Número de desembolsos del cliente en la entidad en los últimos 60 meses.",
+      "min_sample": 1.0,
+      "median_sample": 2.0,
+      "max_sample": 12.0
+    },
+    {
+      "name": "NRO_PRODUCTOS_ENT_ULTTOTAL",
+      "description": "Número de productos distintos que el cliente ha tenido en la entidad.",
+      "min_sample": 1.0,
+      "median_sample": 1.0,
+      "max_sample": 5.0
+    },
+    {
+      "name": "NRO_CREDITOS_ACTUAL_ENT",
+      "description": "Número de créditos vigentes del cliente en la entidad.",
+      "min_sample": 1.0,
+      "median_sample": 1.0,
+      "max_sample": 2.0
+    },
+    {
+      "name": "PLAZO_MESES_MIN_ORI",
+      "description": "Plazo mínimo original de los créditos.",
+      "min_sample": 30.0,
+      "median_sample": 733.0,
+      "max_sample": 2216.0
+    },
+    {
+      "name": "SALDO_VIGENTE",
+      "description": "Saldo vigente actual del cliente en la entidad (S/).",
+      "min_sample": 90.32,
+      "median_sample": 8017.07,
+      "max_sample": 138392.44
+    },
+    {
+      "name": "TASA_MAXIMA_ACTUAL_ENT",
+      "description": "Tasa máxima de los créditos vigentes del cliente en la entidad.",
+      "min_sample": 10.5,
+      "median_sample": 30.5,
+      "max_sample": 79.38
+    },
+    {
+      "name": "NROENT_USO_TARJ_RCC",
+      "description": "Número de entidades donde el cliente usa tarjeta de crédito (RCC).",
+      "min_sample": 0.0,
+      "median_sample": 0.0,
+      "max_sample": 3.0
+    },
+    {
+      "name": "NROENT_TOT_RCC",
+      "description": "Número total de entidades financieras con las que el cliente tiene deuda (RCC).",
+      "min_sample": 1.0,
+      "median_sample": 2.0,
+      "max_sample": 6.0
+    },
+    {
+      "name": "SOW_ENT",
+      "description": "Share of wallet: % de la deuda del cliente que está en la entidad.",
+      "min_sample": 1.54,
+      "median_sample": 84.08,
+      "max_sample": 100.0
+    },
+    {
+      "name": "SALCAP_TOT_RCC",
+      "description": "Saldo capital total del cliente en el sistema financiero (S/, RCC).",
+      "min_sample": 177.51,
+      "median_sample": 20399.095,
+      "max_sample": 285015.98
+    },
+    {
+      "name": "NROENT_DIR_CONSUMO_RCC_3M",
+      "description": "Número de entidades con deuda directa de consumo en los últimos 3 meses (RCC).",
+      "min_sample": 0.0,
+      "median_sample": 1.0,
+      "max_sample": 6.0
+    },
+    {
+      "name": "MTOUSO_TARJETA_RCC",
+      "description": "Monto utilizado de tarjetas de crédito en el sistema (S/, RCC).",
+      "min_sample": 0.0,
+      "median_sample": 0.0,
+      "max_sample": 19158.52
+    },
+    {
+      "name": "RATIOSALDO_RCC_3M",
+      "description": "Ratio de variación del saldo en el sistema en los últimos 3 meses (RCC).",
+      "min_sample": 13.79,
+      "median_sample": 91.94,
+      "max_sample": 583.67
+    },
+    {
+      "name": "PEOR_ATRASO_RCC",
+      "description": "Peor número de días de atraso del cliente en el sistema financiero (RCC).",
+      "min_sample": 0.0,
+      "median_sample": 0.0,
+      "max_sample": 6.0
+    },
+    {
+      "name": "SALDO_CMAC_ENTRE_SALDOTOT",
+      "description": "% del saldo total del cliente que está en cajas Municipales.",
+      "min_sample": 10.4,
+      "median_sample": 100.0,
+      "max_sample": 100.0
+    },
+    {
+      "name": "SALDO_CMAC_ENTRE_SALDOTOT_3M",
+      "description": "Ídem anterior, promedio de los últimos 3 meses.",
+      "min_sample": 12.75,
+      "median_sample": 100.0,
+      "max_sample": 100.0
+    },
+    {
+      "name": "PROM_INC_RCC_ULT60M",
+      "description": "Promedio de incremento de deuda en el sistema en los últimos 60 meses (RCC).",
+      "min_sample": 676.94,
+      "median_sample": 6597.21045454545,
+      "max_sample": 88292.6333333333
+    },
+    {
+      "name": "INGRESO",
+      "description": "Ingreso mensual declarado del cliente (S/).",
+      "min_sample": 928.0,
+      "median_sample": 2557.0,
+      "max_sample": 10221.0
+    },
+    {
+      "name": "EDAD",
+      "description": "Edad del cliente en años (18 a 92).",
+      "min_sample": 22.0,
+      "median_sample": 40.5,
+      "max_sample": 70.0
+    },
+    {
+      "name": "SALDO_CONVENIO_PROM_RCC_ULT12M",
+      "description": "Saldo promedio de créditos por convenio en el sistema en los últimos 12 meses (RCC).",
+      "min_sample": 0.0,
+      "median_sample": 0.0,
+      "max_sample": 135944.451666667
+    },
+    {
+      "name": "SALDO_CONSUMO_PROM_RCC_ULT3M",
+      "description": "Saldo promedio de consumo en el sistema en los últimos 3 meses (RCC).",
+      "min_sample": 0.0,
+      "median_sample": 6525.82833333333,
+      "max_sample": 82444.93
+    }
+  ],
+  "categorical_features": [
+    {
+      "name": "PEOR_CALIFICACION_RCC_ULT12M",
+      "description": "Peor calificación SBS del cliente en el sistema financiero en los últimos 12 meses (Normal, CPP, Deficiente, Dudoso, Pérdida).",
+      "categories_sample": [
+        "0.NORMAL",
+        "1.CPP",
+        "4.EN PERDIDA"
+      ]
+    },
+    {
+      "name": "GENERO",
+      "description": "Género del cliente (M / F).",
+      "categories_sample": [
+        "F",
+        "M"
+      ]
+    },
+    {
+      "name": "ESTADO_CIVIL",
+      "description": "Estado civil del cliente.",
+      "categories_sample": [
+        "CASADO",
+        "CONVIVIENTE",
+        "DIVORCIADO",
+        "SEPARADO",
+        "SOLTERO",
+        "VIUDO"
+      ]
+    },
+    {
+      "name": "TIPO_VIVIENDA",
+      "description": "Tipo de vivienda del cliente (propia, familiar, alquilada, etc.).",
+      "categories_sample": [
+        "Alquilada",
+        "Familiar",
+        "Propia Cancelada",
+        "Propia no cancelada"
+      ]
+    },
+    {
+      "name": "NIVEL_EDUCATIVO",
+      "description": "Nivel educativo del cliente.",
+      "categories_sample": [
+        "Estudiante",
+        "Primaria",
+        "Secundaria",
+        "Superior",
+        "Técnica"
+      ]
+    }
+  ],
+  "production_cred_152_extra_features_count": 106,
+  "production_cred_152_extra_features": [
+    "Variable",
+    "flag_nulo_hist_ent",
+    "SALDO_PROM_EST_6M",
+    "SALDO_PROM_EST_12M",
+    "SALDO_PROM_EST_24M",
+    "RATIO_SALDO_ACTUAL_VS_6M",
+    "RATIO_SALDO_6M_VS_12M",
+    "RATIO_SALDO_12M_VS_24M",
+    "AMORTIZACION_ULT6M",
+    "PCT_AMORTIZACION_6M",
+    "PCT_CUOTAS_PAGADAS",
+    "PCT_MESES_PENDIENTES",
+    "RATIO_SALDO_VS_DESEMBOLSO",
+    "SALDO_POR_CREDITO_ACTUAL",
+    "SALDO_VS_TICKET_PROM",
+    "DEUDA_COMPETENCIA",
+    "APALANCAMIENTO_RCC",
+    "APALANCAMIENTO_ENT",
+    "USO_TC_VS_INGRESO",
+    "SHARE_CONSUMO_RCC",
+    "SHARE_CONVENIO_RCC",
+    "SOW_CALCULADO",
+    "DIFF_SOW",
+    "VAR_SHARE_CMAC_3M",
+    "FRECUENCIA_DESEMBOLSOS",
+    "FIDELIDAD_ENT_VS_SF",
+    "RANGO_TASA_ENT",
+    "RATIO_TASA_ACTUAL_VS_MAX",
+    "PCT_ENTIDADES_CON_TC",
+    "TIENE_USO_TC",
+    "MTO_TC_POR_ENTIDAD",
+    "SHARE_TC_EN_RCC",
+    "SHARE_TC_EN_CONSUMO",
+    "CONSUMO_POR_ENT_3M",
+    "SALDO_POR_ENT_RCC",
+    "RATIO_ENT_CONSUMO_VS_TOT",
+    "PROM_INC_VS_INGRESO",
+    "PROM_INC_VS_SALCAP",
+    "INTER_TC_X_ENT_CONSUMO",
+    "DEUDA_COMP_VS_INGRESO",
+    "INTER_RATIOSALDO_X_TC",
+    "INTER_RATIOSALDO_X_CONSUMO",
+    "CREC_RCC_VS_ENT",
+    "RATIOSALDO_VS_SOW",
+    "PCT_VIDA_TRANSCURRIDA",
+    "MESES_RESTANTES_CREORI",
+    "RATIO_PLAZO_MIN_VS_PROM",
+    "DIFF_PLAZO_PROM_VS_MIN",
+    "RATIO_TASA_ACTUAL_VS_MIN",
+    "POSICION_TASA_ACTUAL",
+    "RATIO_ANTIGUEDAD_EDAD",
+    "INGRESO_POR_EDAD",
+    "INGRESO_POR_ANTIG_SF",
+    "RATIO_CV_6M_VS_TOTAL",
+    "RATIO_AVANCE_CUO_MONTO",
+    "MATCH_1M",
+    "D1M_MTOUSO_TARJETA_RCC",
+    "R1M_MTOUSO_TARJETA_RCC",
+    "D1M_SALDO_VIGENTE",
+    "R1M_SALDO_VIGENTE",
+    "D1M_SALCAP_TOT_RCC",
+    "R1M_SALCAP_TOT_RCC",
+    "D1M_NROENT_DIR_CONSUMO_RCC_3M",
+    "R1M_NROENT_DIR_CONSUMO_RCC_3M",
+    "D1M_NROENT_USO_TARJ_RCC",
+    "R1M_NROENT_USO_TARJ_RCC",
+    "D1M_NROENT_TOT_RCC",
+    "R1M_NROENT_TOT_RCC",
+    "D1M_SALDO_CONSUMO_PROM_RCC_ULT3M",
+    "R1M_SALDO_CONSUMO_PROM_RCC_ULT3M",
+    "D1M_RATIOSALDO_RCC_3M",
+    "R1M_RATIOSALDO_RCC_3M",
+    "D1M_SOW_ENT",
+    "R1M_SOW_ENT",
+    "D1M_NRO_DESEMBOLSOS_ENT_ULT60M",
+    "R1M_NRO_DESEMBOLSOS_ENT_ULT60M",
+    "D1M_TASA_MAXIMA_ACTUAL_ENT",
+    "R1M_TASA_MAXIMA_ACTUAL_ENT",
+    "D1M_NRO_CREDITOS_ACTUAL_ENT",
+    "R1M_NRO_CREDITOS_ACTUAL_ENT",
+    "D1M_PROM_INC_RCC_ULT60M",
+    "R1M_PROM_INC_RCC_ULT60M",
+    "LAG1_MTOUSO_TARJETA_RCC",
+    "LAG1_SALDO_VIGENTE",
+    "LAG1_SALCAP_TOT_RCC",
+    "LAG1_SOW_ENT",
+    "LAG1_RATIOSALDO_RCC_3M",
+    "LAG1_PROM_INC_RCC_ULT60M",
+    "D1M_TC_VS_ING",
+    "D1M_SALCAP_VS_ING",
+    "D1M_SALDO_VS_ING",
+    "D1M_DEUDA_COMP",
+    "DESEM_RECIENTE_1M",
+    "FUGA_COMP_1M",
+    "N_DELTAS_SUBE",
+    "N_DELTAS_BAJA",
+    "D1M_INGRESO",
+    "R1M_INGRESO",
+    "PG_RAT_SALCAP_TOT_RCC_BY__ING_BIN",
+    "PG_RAT_MTOUSO_TARJETA_RCC_BY__ING_BIN",
+    "PG_RAT_SALDO_VIGENTE_BY__ING_BIN",
+    "PG_RAT_PROM_INC_RCC_ULT60M_BY__ING_BIN",
+    "PG_RAT_MTOUSO_TARJETA_RCC_BY__GRP_CI",
+    "PG_RAT_TASA_MAXIMA_ACTUAL_ENT_BY__GRP_CI",
+    "PG_RAT_SOW_ENT_BY__GRP_CI",
+    "PG_RAT_APALANCAMIENTO_RCC_BY__GRP_CI"
+  ],
+  "column_aliases": {
+    "ANTIGÜEDAD_SF": "ANTIGUEDAD_SF",
+    "ANTIGÃœEDAD_SF": "ANTIGUEDAD_SF"
+  }
+}

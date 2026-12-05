@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: cred
+      POSTGRES_PASSWORD: cred_local_password
+      POSTGRES_DB: cred_db
+    ports:
+      - "5432:5432"
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://cred:cred_local_password@postgres:5432/cred_db
+      DATA_MODE: synthetic
+      MODEL_MODE: baseline_mvp
+      ALLOWED_ORIGINS: http://localhost:3000
+    depends_on:
+      - postgres
