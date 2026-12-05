@@ -28,6 +28,7 @@ SBS_MAP = {
     "4.PERDIDA": "Pérdida",
     "PERDIDA": "Pérdida",
     "PÉRDIDA": "Pérdida",
+    "8.SIN CALIFICACION": "Sin información",
 }
 
 BAD_SBS = {"Deficiente", "Dudoso", "Pérdida"}

@@ -13,6 +13,6 @@ services:
       - key: DATA_MODE
         value: synthetic
       - key: MODEL_MODE
-        value: baseline_mvp
+        value: cred_152
       - key: ALLOWED_ORIGINS
         sync: false

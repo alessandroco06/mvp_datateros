@@ -21,10 +21,10 @@ class Settings(BaseSettings):
     app_name: str = "CRED — Data League 2026 (Datateros)"
     database_url: str = f"sqlite:///{(BACKEND_DIR / 'cred_local.db').as_posix()}"
     data_mode: str = "real"
-    model_mode: str = "baseline_mvp"
+    model_mode: str = "cred_152"
     baseline_model_path: str = str(REPO_ROOT / "mvp_modelo_cred_v2" / "modelo_mvp_baseline.joblib")
     sample_input_path: str = str(REPO_ROOT / "mvp_modelo_cred_v2" / "sample_input.csv")
-    prod_model_path: str = str(REPO_ROOT / "modelos" / "modelo_cred_completo.joblib")
+    prod_model_path: str = str(REPO_ROOT / "modelos" / "cred_lgb_prod.joblib")
     allowed_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
 
     @property
