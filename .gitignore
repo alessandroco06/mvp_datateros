@@ -1,0 +1,7 @@
+﻿datos/
+modelos/
+*.joblib
+*.npy
+__psycache__/
+.venv
+.env
